@@ -12,6 +12,8 @@ import (
 
 func Jwt(w http.ResponseWriter, r *http.Request) {
 
+	secret := Env()
+
 	var payload PAYLOAD
 
 	err := json.NewDecoder(r.Body).Decode(&payload)
@@ -35,7 +37,6 @@ func Jwt(w http.ResponseWriter, r *http.Request) {
 
 	B64HeadPayByte := []byte(B64HeadPay)
 
-	secret := "OhJWT" //hide it in .env
 	secretByte := []byte(secret)
 
 	h := hmac.New(sha256.New, secretByte)
